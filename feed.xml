@@ -6,7 +6,15 @@
     <atom:link href="https://unpackinsurance.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-English guides to US car and home insurance.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Someone Else Crashed My Car: Whose Insurance Pays?</title>
+      <link>https://unpackinsurance.com/guides/someone-else-drives-my-car</link>
+      <guid isPermaLink="true">https://unpackinsurance.com/guides/someone-else-drives-my-car</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Car insurance</category>
+      <description>If a friend or family member crashes your car, whose insurance pays? How permissive use, excluded drivers, and primary vs. secondary coverage usually work.</description>
+    </item>
     <item>
       <title>Does Car Insurance Cover a Cracked Windshield?</title>
       <link>https://unpackinsurance.com/guides/does-car-insurance-cover-windshield-damage</link>
@@ -158,14 +166,6 @@
       <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
       <category>Car insurance</category>
       <description>An SR-22 is a certificate proving you carry required car insurance. Learn who needs one, how long it lasts, and what happens if it lapses.</description>
-    </item>
-    <item>
-      <title>How Long Does an Accident Stay on Your Insurance Record?</title>
-      <link>https://unpackinsurance.com/guides/how-long-does-an-accident-stay-on-your-insurance</link>
-      <guid isPermaLink="true">https://unpackinsurance.com/guides/how-long-does-an-accident-stay-on-your-insurance</guid>
-      <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
-      <category>Car insurance</category>
-      <description>How long accidents, tickets, and claims can affect your car insurance, how your driving record differs from claims history, and how to check both.</description>
     </item>
   </channel>
 </rss>
