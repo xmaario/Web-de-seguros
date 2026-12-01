@@ -73,6 +73,22 @@ SOURCES = {
     "nj-dobi-auto": ("Everything Auto 2026: New Jersey auto insurance guide",
                      "New Jersey Department of Banking and Insurance",
                      "https://www.nj.gov/dobi/division_consumers/pdf/everythingauto2026.pdf"),
+    "ca-dmv-fr": ("Financial responsibility and insurance requirements",
+                  "California Department of Motor Vehicles",
+                  "https://www.dmv.ca.gov/portal/driver-education-and-safety/financial-responsibility-insurance-requirements/"),
+    "ca-cdi": ("California Department of Insurance", "State of California", "https://www.insurance.ca.gov/"),
+    "tx-dps-sr22": ("Financial Responsibility Insurance Certificate (SR-22)", "Texas Department of Public Safety",
+                    "https://www.dps.texas.gov/node/676"),
+    "tx-tdi": ("How to shop smart for auto insurance", "Texas Department of Insurance",
+               "https://tdi.texas.gov/consumer/auto-insurance-shopping-guide.html"),
+    "fl-hsmv": ("Florida insurance requirements", "Florida Department of Highway Safety and Motor Vehicles",
+                "https://flhsmv.gov/insurance/"),
+    "ny-dmv": ("Auto liability insurance requirements", "New York State Department of Motor Vehicles",
+               "https://dmv.ny.gov/insurance/auto-liability-insurance"),
+    "pa-dmv": ("Insurance law overview and frequently asked questions", "Pennsylvania Department of Transportation (PennDOT)",
+               "https://www.pa.gov/agencies/dmv/faqs/motor-vehicle-faqs/insurance-law-faqs.html"),
+    "pa-pid": ("Auto insurance", "Pennsylvania Insurance Department",
+               "https://www.pa.gov/agencies/insurance/consumer-help-center/learn-about-insurance/auto-insurance"),
     "fema-msc": ("Flood Map Service Center",
                  "Federal Emergency Management Agency (FEMA)",
                  "https://msc.fema.gov/portal/home"),
@@ -164,7 +180,8 @@ def parse(path):
 
 pages = [parse(f) for f in sorted(glob.glob(os.path.join(SRC, "*.html")))]
 by_path = {p["path"]: p for p in pages}
-articles = [p for p in pages if p.get("type") == "article"]
+# "listed: no" pages (such as state requirement pages) render as articles but stay out of guide lists.
+articles = [p for p in pages if p.get("type") == "article" and p.get("listed", "yes") != "no"]
 POPULAR = [
     "guides/what-is-gap-insurance.html",
     "guides/how-to-file-a-car-insurance-claim.html",
