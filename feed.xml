@@ -6,7 +6,15 @@
     <atom:link href="https://unpackinsurance.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-English guides to US car and home insurance.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>How Car Insurance Deductibles Work</title>
+      <link>https://unpackinsurance.com/guides/car-insurance-deductibles-explained</link>
+      <guid isPermaLink="true">https://unpackinsurance.com/guides/car-insurance-deductibles-explained</guid>
+      <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
+      <category>Car insurance</category>
+      <description>A car insurance deductible is what you pay before insurance pays. See a $1,000 claim worked out step by step and how to pick an amount you can afford.</description>
+    </item>
     <item>
       <title>Someone Else Crashed My Car: Whose Insurance Pays?</title>
       <link>https://unpackinsurance.com/guides/someone-else-drives-my-car</link>
@@ -118,14 +126,6 @@
       <pubDate>Thu, 05 Nov 2026 09:00:00 +0000</pubDate>
       <category>Car insurance</category>
       <description>The difference between comprehensive and collision car insurance, what each covers, when lenders require them, and how to decide if you need both.</description>
-    </item>
-    <item>
-      <title>How Car Insurance Deductibles Work</title>
-      <link>https://unpackinsurance.com/guides/car-insurance-deductibles-explained</link>
-      <guid isPermaLink="true">https://unpackinsurance.com/guides/car-insurance-deductibles-explained</guid>
-      <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
-      <category>Car insurance</category>
-      <description>Your deductible is what you pay before insurance pays. See a $1,000 claim worked out step by step, and a simple way to pick an amount you can afford.</description>
     </item>
     <item>
       <title>How Much Car Insurance Do You Really Need?</title>
