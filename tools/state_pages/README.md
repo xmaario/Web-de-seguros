@@ -11,3 +11,12 @@ Rules: verify every fact (minimums, required coverages, penalties) against the s
 keep penalties general where sources disagree, add the official page to SOURCES in tools/build.py, and link the state name
 in the table in tools/content/guide-29.html.
 Keep manual edits in the batch files, or regenerating will overwrite them.
+
+## Queue (next batches of 5, in this order)
+- [ ] batch4: Tennessee, Indiana, Missouri, Maryland, Wisconsin
+- [ ] batch5: Colorado, Minnesota, South Carolina, Alabama, Louisiana
+- [ ] batch6: Kentucky, Oregon, Oklahoma, Connecticut, Utah
+- [ ] batch7: Iowa, Nevada, Arkansas, Mississippi, Kansas
+- [ ] batch8: New Mexico, Nebraska, Idaho, West Virginia, Hawaii
+- [ ] batch9: New Hampshire, Maine, Montana, Rhode Island, Delaware
+- [ ] batch10: South Dakota, North Dakota, Alaska, District of Columbia, Vermont, Wyoming
