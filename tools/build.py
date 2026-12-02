@@ -361,7 +361,7 @@ def jsonld(meta):
             "image": [OG_IMAGE],
             "datePublished": meta["date"],
             "dateModified": meta.get("updated", meta["date"]),
-            "author": {"@type": "Person", "name": AUTHOR, "url": canonical("author.html"), "image": SITE + "/images/author-mario.jpg", "sameAs": [AUTHOR_LINKEDIN], "jobTitle": "Founder and editor", "worksFor": {"@id": SITE + "/#organization"}},
+            "author": {"@type": "Person", "@id": SITE + "/author#person", "name": AUTHOR, "url": canonical("author.html"), "image": SITE + "/images/author-mario.jpg", "sameAs": [AUTHOR_LINKEDIN], "jobTitle": "Founder and editor", "worksFor": {"@id": SITE + "/#organization"}},
             "publisher": org,
             "mainEntityOfPage": canonical(meta["path"]),
             "articleSection": meta["category"],
@@ -438,7 +438,8 @@ def article_body(meta, body, prefix):
     if updated and updated != published:
         dates += (f' <span aria-hidden="true">·</span> '
                   f'Updated <time datetime="{updated}">{nice_date(updated)}</time>')
-    byline = (f'\n      <p class="byline">{dates} '
+    author_link = f'By <a href="{rel(prefix, "author.html")}" rel="author">{AUTHOR}</a>'
+    byline = (f'\n      <p class="byline">{author_link} <span aria-hidden="true">·</span> {dates} '
               f'<span aria-hidden="true">·</span> {read_time(meta)} min read</p>')
     body = body.replace("</h1>", "</h1>" + byline, 1)
 
@@ -538,7 +539,8 @@ def footer(prefix):
                               ("guides/how-to-compare-car-insurance-quotes.html", "Comparing quotes"),
                               ("guides/rideshare-insurance-explained.html", "Rideshare insurance"),
                               ("guides/how-to-file-a-car-insurance-claim.html", "Filing a claim"),
-                              ("car-insurance-questions.html", "Questions answered")]),
+                              ("car-insurance-questions.html", "Questions answered"),
+                              ("guides/state-minimum-car-insurance.html", "Requirements by state")]),
         col("Home insurance", [("home-insurance.html", "Home insurance basics"),
                                ("guides/what-does-homeowners-insurance-cover.html", "What it covers"),
                                ("guides/renters-insurance-basics.html", "Renters insurance"),
@@ -581,6 +583,16 @@ def render(meta):
     section = meta.get("section", path)
     body = meta["body"]
 
+    if t == "article" and path.endswith("-car-insurance-requirements.html"):
+        # Cross-link every state requirements page to the others (they are unlisted elsewhere).
+        others = sorted((p for p in pages if p["path"].endswith("-car-insurance-requirements.html") and p["path"] != path),
+                        key=lambda p: p["path"])
+        if others:
+            items = "\n".join(f'        <li><a href="{rel(prefix, p["path"])}">{p["h1"].replace(" Car Insurance Requirements", "")}</a></li>'
+                              for p in others)
+            block = ('      <h2>Car insurance requirements in other states</h2>\n'
+                     '      <ul class="state-links">\n' + items + '\n      </ul>\n')
+            body = body.replace('      <p class="note">', block + '\n      <p class="note">', 1)
     if t == "article":
         body = article_body(meta, body, prefix)
     body = expand_guides(body, prefix, current=path)
