@@ -8,3 +8,7 @@ tools
 src
 .wrangler
 .gitignore
+.claude
+.impeccable
+PRODUCT.md
+DESIGN.md
