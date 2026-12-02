@@ -387,6 +387,20 @@ def jsonld(meta):
             "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE + "/"},
             "inLanguage": "en-US",
         })
+    # Free calculators and quizzes: describe them as web applications (no ratings or prices).
+    if meta.get("section") == "tools.html" or meta["path"] == "calculator.html":
+        graph.append({
+            "@type": "WebApplication",
+            "@id": canonical(meta["path"]) + "#app",
+            "name": meta["h1"],
+            "url": canonical(meta["path"]),
+            "description": meta["description"],
+            "applicationCategory": "FinanceApplication",
+            "browserRequirements": "Requires a web browser with JavaScript enabled",
+            "isAccessibleForFree": True,
+            "inLanguage": "en-US",
+            "publisher": {"@type": "Organization", "name": BRAND, "url": SITE + "/"},
+        })
     if meta["path"] == "author.html":
         graph[-1]["@type"] = "ProfilePage"
         graph[-1]["mainEntity"] = {
