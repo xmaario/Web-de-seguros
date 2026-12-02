@@ -298,14 +298,14 @@ def nice_date(d):
     return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
 
 
-def guide_cards(prefix, items, heading_level=3):
+def guide_cards(prefix, items, heading_level=3, show_meta=True):
     out = ['        <div class="card-grid">']
     for a in items:
         out.append(f'''          <article class="card card-link">
             <p class="card-eyebrow {CAT_CLASS.get(a["category"], "")}">{a["category"]}</p>
             <h{heading_level}><a href="{rel(prefix, a["path"])}">{a["h1"]}</a></h{heading_level}>
             <p>{html.escape(a["description"], quote=False)}</p>
-            <p class="card-meta"><time datetime="{a["date"]}">{nice_date(a["date"])}</time> · {read_time(a)} min read</p>
+            {f'<p class="card-meta"><time datetime="{a["date"]}">{nice_date(a["date"])}</time> · {read_time(a)} min read</p>' if show_meta else ''}
           </article>''')
     out.append("        </div>")
     return "\n".join(out)
@@ -462,7 +462,9 @@ def article_body(meta, body, prefix):
         bc.append(f'        <li><a href="{rel(prefix, href)}">{name}</a></li>')
     bc.append(f'        <li aria-current="page">{crumbs[-1][0]}</li>')
     bc.append("      </ol></nav>")
-    chip = f'      <p class="category-chip {CAT_CLASS.get(meta.get("category"), "")}">{meta.get("category", "")}</p>\n'
+    hub = {"Car insurance": "car-insurance.html", "Home insurance": "home-insurance.html"}.get(meta.get("category"))
+    chip_text = (f'<a href="{rel(prefix, hub)}">{meta.get("category", "")}</a>' if hub else meta.get("category", ""))
+    chip = f'      <p class="category-chip {CAT_CLASS.get(meta.get("category"), "")}">{chip_text}</p>\n'
     body = body.replace("      <h1>", "\n".join(bc) + "\n" + chip + "      <h1>", 1)
     published = meta["date"]
     updated = meta.get("updated")
@@ -540,8 +542,7 @@ def article_body(meta, body, prefix):
             return open_tag + inner + close
         body = re.sub(r"(<(?:p|li)(?: [^>]*)?>)(.*?)(</(?:p|li)>)", link_terms, body, flags=re.S)
 
-    # A way back up on long pages.
-    body = body.replace('\n      <p class="note">', '\n      <p class="back-to-top"><a href="#main">Back to top</a></p>\n      <p class="note">', 1)
+
 
     # Illustration, key takeaways and table of contents after the lead paragraph
     art = ART.get(meta.get("category"))
@@ -566,8 +567,8 @@ def article_body(meta, body, prefix):
 
     # Ad slots: before the 3rd H2 and before "The bottom line".
     h2s = [m.start() for m in re.finditer(r"\n      <h2 id=", body)]
-    if len(h2s) >= 3:
-        i = h2s[2]
+    if len(h2s) >= 4:
+        i = h2s[3]
         body = body[:i] + "\n      " + AD_SLOT.format(key="inArticle") + body[i:]
     body = body.replace('\n      <h2 id="the-bottom-line">',
                         "\n      " + AD_SLOT.format(key="inArticle2") + '\n      <h2 id="the-bottom-line">', 1)
@@ -590,7 +591,12 @@ def article_body(meta, body, prefix):
                 span = re.search(r'colspan="(\d+)"', attrs)
                 col += int(span.group(1)) if span else 1
             return "<tr>" + "".join(out) + "</tr>"
-        return re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr>.*?</tr>", row, b.group(0), flags=re.S), t, flags=re.S)
+        t = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr>.*?</tr>", row, b.group(0), flags=re.S), t, flags=re.S)
+        # Explicit roles keep table semantics when small screens display rows as cards.
+        t = t.replace("<table>", '<table role="table">').replace("<tr>", '<tr role="row">')
+        t = t.replace('<th scope="col"', '<th role="columnheader" scope="col"').replace('<th scope="row"', '<th role="rowheader" scope="row"')
+        t = re.sub(r"<td(?=[ >])", '<td role="cell"', t)
+        return t
     body = re.sub(r'<div class="table-wrap">.*?</div>', label_table, body, flags=re.S)
 
     src = guide_sources(meta)
@@ -603,12 +609,26 @@ def article_body(meta, body, prefix):
                  f'        <ul>\n{items}\n        </ul>\n      </section>\n\n')
         body = body.replace('      <p class="note">', block + '      <p class="note">', 1)
 
-    related = [by_path[p.strip()] for p in meta.get("related", "").split(",") if p.strip()]
+    # "Keep reading": guides the text does not already link to (new paths, not repeats).
+    def linked(a):
+        slug = os.path.splitext(os.path.basename(a["path"]))[0]
+        return re.search(r'href="[^"]*' + re.escape(slug) + r'(\.html)?"', body) is not None
+    pool = [by_path[p.strip()] for p in meta.get("related", "").split(",") if p.strip() in by_path]
+    pool += sorted((a for a in articles if a.get("topic") == meta.get("topic")), key=lambda a: a["date"], reverse=True)
+    pool += sorted((a for a in articles if a.get("category") == meta.get("category")), key=lambda a: a["date"], reverse=True)
+    related, seen = [], {meta["path"]}
+    for a in pool:
+        if a["path"] in seen or linked(a):
+            continue
+        seen.add(a["path"]); related.append(a)
+        if len(related) == 3:
+            break
     if related:
         block = ('      <section class="related" aria-labelledby="related-h">\n'
                  '        <h2 id="related-h">Keep reading</h2>\n'
-                 + guide_cards(prefix, related) + "\n      </section>\n\n")
+                 + guide_cards(prefix, related, show_meta=False) + "\n      </section>\n\n")
         body = body.replace('      <p class="note">', block + '      <p class="note">', 1)
+    body = body.replace('      <p class="note">', '      <p class="back-to-top"><a href="#main">Back to top</a></p>\n      <p class="note">', 1)
     return body
 
 
