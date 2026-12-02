@@ -1860,8 +1860,8 @@ legend {
     display: block;
     position: fixed;
     top: calc(var(--header-h) + 2rem);
-    left: calc(50% + 380px);
-    width: 240px;
+    left: calc(50% + 372px);
+    width: min(232px, calc(50vw - 372px - 2.5rem));
     max-height: calc(100vh - var(--header-h) - 4rem);
     overflow-y: auto;
     font-size: 1rem;
@@ -2364,38 +2364,38 @@ input[type="text"][inputmode="numeric"] {
 
 /* Comparison tables in guides: show each row as a card on small screens */
 @media (max-width: 40em) {
-  article.prose .table-wrap {
+  article.prose .table-wrap:not(.compact) {
     border: 0;
     overflow: visible;
   }
-  article.prose .table-wrap table {
+  article.prose .table-wrap:not(.compact) table {
     min-width: 0;
   }
-  article.prose .table-wrap thead {
+  article.prose .table-wrap:not(.compact) thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-  article.prose .table-wrap tr {
+  article.prose .table-wrap:not(.compact) tr {
     display: block;
     margin: 0 0 0.75rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--hairline);
     border-radius: var(--radius-sm);
   }
-  article.prose .table-wrap th,
-  article.prose .table-wrap td {
+  article.prose .table-wrap:not(.compact) th,
+  article.prose .table-wrap:not(.compact) td {
     display: block;
     padding: 0.25rem 0;
     border: 0;
   }
-  article.prose .table-wrap tbody th {
+  article.prose .table-wrap:not(.compact) tbody th {
     font-size: 1.0625rem;
     padding-bottom: 0.4rem;
   }
-  article.prose .table-wrap td[data-label]::before {
+  article.prose .table-wrap:not(.compact) td[data-label]::before {
     content: attr(data-label) ": ";
     font-weight: 600;
     color: var(--muted);
@@ -2445,7 +2445,7 @@ input[type="text"][inputmode="numeric"] {
 .toc details > ol { margin-top: .75rem; }
 @media (min-width: 80em) { .has-toc-rail .prose .toc { display: none; } }
 .toc-rail { transition: opacity .2s ease-out; }
-.toc-rail.is-hidden { opacity: 0; pointer-events: none; }
+.toc-rail.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s ease-out, visibility 0s linear .2s; }
 /* The questions checklist: each guide's signature block */
 .checklist { margin: 1rem 0 2rem; padding: clamp(1.1rem, 3vw, 1.6rem); border: 2px solid #7a3ff0; border-radius: var(--radius); background: var(--bg-elevated); }
 .checklist ol { margin: 0; padding-left: 1.6rem; }
@@ -2463,3 +2463,19 @@ input[type="text"][inputmode="numeric"] {
 .category-chip a { color: inherit; text-decoration: none; }
 .category-chip a:hover { text-decoration: underline; }
 .category-chip a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 999px; }
+
+/* Critique run 2 fixes */
+.compact table { min-width: 0; }
+.toc details > summary { padding: .35rem 0; min-height: 44px; align-items: center; }
+.toc details > summary .toc-title { font-size: 1.0625rem; font-weight: 700; }
+.toc-jump { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,.12); font-weight: 600; font-size: .95rem; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .2s ease-out, visibility 0s linear .2s; }
+.toc-jump.is-shown { opacity: 1; visibility: visible; transition: opacity .2s ease-out; }
+@media (min-width: 80em) { .toc-jump { display: none; } }
+.copy-list { min-width: 12.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 40em) {
+  .breadcrumb li[aria-current] { display: none; }
+  .byline .published-on.has-update { display: none; }
+}
+.site-footer .disclosure { max-width: 75ch; }
+.site-footer .copyright, .site-footer .disclosure { text-wrap: pretty; }

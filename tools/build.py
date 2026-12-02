@@ -128,6 +128,11 @@ SOURCES = {
                "https://wisconsindot.gov/Pages/dmv/license-drvs/rcd-crsh-rpt/auto-insurance.aspx"),
     "wi-oci": ("Frequently asked questions: automobile insurance", "Wisconsin Office of the Commissioner of Insurance",
                "https://oci.wi.gov/Pages/Consumers/PI-233.aspx"),
+    "fl-627-7288": ("Florida Statutes 627.7288: comprehensive coverage, deductible not to apply to motor vehicle glass",
+                    "The Florida Senate", "https://www.flsenate.gov/Laws/Statutes/2024/627.7288"),
+    "sc-38-77": ("South Carolina Code of Laws, Title 38 Chapter 77 (automobile insurance)",
+                 "South Carolina Legislature", "https://www.scstatehouse.gov/code/t38c077.php"),
+    "ky-doi": ("Kentucky Department of Insurance", "Commonwealth of Kentucky", "https://insurance.ky.gov/"),
     "fema-msc": ("Flood Map Service Center",
                  "Federal Emergency Management Agency (FEMA)",
                  "https://msc.fema.gov/portal/home"),
@@ -468,10 +473,12 @@ def article_body(meta, body, prefix):
     body = body.replace("      <h1>", "\n".join(bc) + "\n" + chip + "      <h1>", 1)
     published = meta["date"]
     updated = meta.get("updated")
-    dates = (f'Published <time datetime="{published}">{nice_date(published)}</time>')
-    if updated and updated != published:
-        dates += (f' <span aria-hidden="true">·</span> '
-                  f'Updated <time datetime="{updated}">{nice_date(updated)}</time>')
+    has_update = bool(updated and updated != published)
+    dates = (f'<span class="published-on{" has-update" if has_update else ""}">Published '
+             f'<time datetime="{published}">{nice_date(published)}</time>'
+             f'{" <span aria-hidden=\"true\">·</span>" if has_update else ""}</span>')
+    if has_update:
+        dates += f' Updated <time datetime="{updated}">{nice_date(updated)}</time>'
     author_link = f'By <a href="{rel(prefix, "author.html")}" rel="author">{AUTHOR}</a>'
     byline = (f'\n      <p class="byline">{author_link} <span aria-hidden="true">·</span> {dates} '
               f'<span aria-hidden="true">·</span> {read_time(meta)} min read</p>')
@@ -555,15 +562,20 @@ def article_body(meta, body, prefix):
                    f'        <ul>\n{items}\n        </ul>\n      </aside>')
     if len(toc) >= 4:
         items = "\n".join(f'          <li><a href="#{i}">{txt}</a></li>' for i, txt in toc)
-        extras += ('\n      <nav class="toc" aria-labelledby="toc-h">\n'
-                   f'        <details>\n          <summary><h2 class="toc-title" id="toc-h">On this page</h2> <span class="toc-count">{len(toc)} sections</span></summary>\n'
+        open_attr = " open" if len(toc) <= 6 else ""
+        extras += ('\n      <nav class="toc" id="contents" aria-label="On this page">\n'
+                   f'        <details{open_attr}>\n          <summary><span class="toc-title">On this page</span> <span class="toc-count">{len(toc)} sections</span></summary>\n'
                    f'        <ol>\n{items}\n        </ol>\n        </details>\n      </nav>')
     m = re.search(r'<p class="lead">.*?</p>', body, re.S)
+    if m and has_answer:
+        body = body[:m.start()] + '<span class="lead-anchor"></span>' + body[m.end():]
+        m = re.search(r'<span class="lead-anchor"></span>', body)
     if m:
         figure = ""
         if art and False:  # generic illustration removed (design review 2026-12): lead text comes first
             figure = f'<img class="guide-art" src="{rel(prefix, art)}" alt="" width="1200" height="360">\n      '
         body = body[:m.start()] + figure + m.group(0) + extras + body[m.end():]
+        body = body.replace('<span class="lead-anchor"></span>', "")
 
     # Ad slots: before the 3rd H2 and before "The bottom line".
     h2s = [m.start() for m in re.finditer(r"\n      <h2 id=", body)]
@@ -592,6 +604,9 @@ def article_body(meta, body, prefix):
                 col += int(span.group(1)) if span else 1
             return "<tr>" + "".join(out) + "</tr>"
         t = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr>.*?</tr>", row, b.group(0), flags=re.S), t, flags=re.S)
+        cells_text = [re.sub("<[^>]+>", "", x).strip() for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", t, re.S)]
+        if len(heads) <= 2 and cells_text and max(len(x) for x in cells_text) <= 60:
+            t = t.replace('<div class="table-wrap">', '<div class="table-wrap compact">', 1)
         # Explicit roles keep table semantics when small screens display rows as cards.
         t = t.replace("<table>", '<table role="table">').replace("<tr>", '<tr role="row">')
         t = t.replace('<th scope="col"', '<th role="columnheader" scope="col"').replace('<th scope="row"', '<th role="rowheader" scope="row"')
@@ -607,18 +622,17 @@ def article_body(meta, body, prefix):
                  '        <h2 id="sources-h">Sources and official resources</h2>\n'
                  '        <p>Rules and requirements vary by state. These official and nonprofit resources can help you check details for your situation.</p>\n'
                  f'        <ul>\n{items}\n        </ul>\n      </section>\n\n')
-        body = body.replace('      <p class="note">', block + '      <p class="note">', 1)
+        body = _after_note(body, block)
 
     # "Keep reading": guides the text does not already link to (new paths, not repeats).
     def linked(a):
         slug = os.path.splitext(os.path.basename(a["path"]))[0]
         return re.search(r'href="[^"]*' + re.escape(slug) + r'(\.html)?"', body) is not None
-    pool = [by_path[p.strip()] for p in meta.get("related", "").split(",") if p.strip() in by_path]
-    pool += sorted((a for a in articles if a.get("topic") == meta.get("topic")), key=lambda a: a["date"], reverse=True)
-    pool += sorted((a for a in articles if a.get("category") == meta.get("category")), key=lambda a: a["date"], reverse=True)
+    chosen = [by_path[p.strip()] for p in meta.get("related", "").split(",") if p.strip() in by_path]
+    pool = chosen + sorted((a for a in articles if a.get("topic") == meta.get("topic")), key=lambda a: a["date"], reverse=True)
     related, seen = [], {meta["path"]}
     for a in pool:
-        if a["path"] in seen or linked(a):
+        if a["path"] in seen or (a not in chosen and linked(a)):
             continue
         seen.add(a["path"]); related.append(a)
         if len(related) == 3:
@@ -627,9 +641,17 @@ def article_body(meta, body, prefix):
         block = ('      <section class="related" aria-labelledby="related-h">\n'
                  '        <h2 id="related-h">Keep reading</h2>\n'
                  + guide_cards(prefix, related, show_meta=False) + "\n      </section>\n\n")
-        body = body.replace('      <p class="note">', block + '      <p class="note">', 1)
-    body = body.replace('      <p class="note">', '      <p class="back-to-top"><a href="#main">Back to top</a></p>\n      <p class="note">', 1)
+        body = _after_note(body, block)
+    body = _after_note(body, '      <p class="back-to-top"><a href="#main">Back to top</a></p>\n')
     return body
+
+
+def _after_note(body, block):
+    """Append a block at the end of the article (after the disclaimer note, before </article>)."""
+    i = body.rfind("</article>")
+    if i == -1:
+        return body.replace('      <p class="note">', block + '      <p class="note">', 1)
+    return body[:i] + block + body[i:]
 
 
 def footer(prefix):

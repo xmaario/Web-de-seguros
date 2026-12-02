@@ -147,7 +147,9 @@
             if (!entry.isIntersecting) return;
             var id = entry.target.id;
             Array.prototype.forEach.call(links, function (a) {
-              a.classList.toggle("is-current", a.getAttribute("href") === "#" + id);
+              var on = a.getAttribute("href") === "#" + id;
+              a.classList.toggle("is-current", on);
+              if (on) { a.setAttribute("aria-current", "location"); } else { a.removeAttribute("aria-current"); }
             });
           });
         }, { rootMargin: "0px 0px -70% 0px" });
@@ -350,25 +352,69 @@
   }
 })();
 
-/* Copy a guide's questions checklist (progressive enhancement: the button stays hidden without JS). */
+/* Copy a guide's questions checklist (progressive enhancement: the button stays hidden without JS).
+   The copied text carries the page title and link so it still makes sense when pasted into a message. */
 (function () {
   var buttons = document.querySelectorAll("[data-copy-list]");
   if (!buttons.length || !navigator.clipboard) return;
+  var status = document.createElement("p");
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  document.body.appendChild(status);
+  var h1 = document.querySelector("h1");
+  var pageTitle = h1 ? h1.textContent.trim() : document.title;
+  var pageUrl = location.origin + location.pathname;
   Array.prototype.forEach.call(buttons, function (btn) {
     var list = btn.parentNode.querySelector("ol");
     if (!list) return;
     var label = btn.textContent;
+    var timer;
+    var reset = function () { btn.textContent = label; };
     btn.hidden = false;
     btn.addEventListener("click", function () {
-      var text = Array.prototype.map.call(list.querySelectorAll("li"), function (li, i) {
+      var items = list.querySelectorAll("li");
+      var text = pageTitle + "\n" + Array.prototype.map.call(items, function (li, i) {
         return (i + 1) + ". " + li.textContent.replace(/\s+/g, " ").trim();
-      }).join("\n");
+      }).join("\n") + "\n" + pageUrl;
+      clearTimeout(timer);
       navigator.clipboard.writeText(text).then(function () {
         btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = label; }, 2000);
+        status.textContent = items.length + " items copied with the page link.";
+        timer = setTimeout(reset, 2500);
       }, function () {
-        btn.textContent = "Couldn't copy. Select the list instead.";
+        var range = document.createRange();
+        range.selectNodeContents(list);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = "Selected. Copy it manually";
+        status.textContent = "Copy failed. The list is selected so you can copy it yourself.";
+        timer = setTimeout(reset, 4000);
       });
     });
   });
+})();
+
+/* Phones: a "Contents" shortcut appears once the in-page contents have scrolled away. */
+(function () {
+  var toc = document.getElementById("contents");
+  if (!toc || !("IntersectionObserver" in window)) return;
+  var jump = document.createElement("a");
+  jump.className = "toc-jump";
+  jump.href = "#contents";
+  jump.textContent = "Contents";
+  document.body.appendChild(jump);
+  jump.addEventListener("click", function () {
+    var d = toc.querySelector("details");
+    if (d) d.open = true;
+  });
+  var pastToc = false, atFooter = false;
+  var update = function () { jump.classList.toggle("is-shown", pastToc && !atFooter); };
+  new IntersectionObserver(function (e) {
+    pastToc = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+    update();
+  }).observe(toc);
+  var footer = document.querySelector(".site-footer");
+  if (footer) new IntersectionObserver(function (e) { atFooter = e[0].isIntersecting; update(); }).observe(footer);
 })();
