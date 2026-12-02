@@ -1,5 +1,5 @@
 title: What Is a Car Insurance Deductible? ($1,000 Example)
-description: Your deductible is what you pay before insurance pays. See a $1,000 claim worked out step by step, and a simple way to pick an amount you can afford.
+description: What a car insurance deductible is, with a $1,000 claim example and a slider that shows what you pay and what your insurer pays at each amount.
 path: guides/car-insurance-deductibles-explained.html
 section: guides/index.html
 type: article
@@ -25,6 +25,20 @@ updated: 2026-12-02
             <tr><th scope="row">Can it differ?</th><td colspan="2">Yes. Many policies let you choose different amounts for each.</td></tr>
           </tbody>
         </table>
+      </div>
+
+
+      <div class="ded-widget">
+        <label class="ded-label" for="ded-range">Try it. Your deductible: <output id="ded-out" for="ded-range">$1,000</output></label>
+        <input id="ded-range" class="ded-range" type="range" min="250" max="2000" step="250" value="1000">
+        <p class="ded-caption">On a <strong>$4,000</strong> covered repair:</p>
+        <div class="ded-bar" aria-hidden="true"><span class="ded-you" style="width:25%"></span><span class="ded-ins" style="width:75%"></span></div>
+        <dl class="ded-legend">
+          <div><dt>You pay</dt><dd id="ded-you">$1,000</dd></div>
+          <div><dt>Insurer pays</dt><dd id="ded-ins">$3,000</dd></div>
+        </dl>
+        <div class="ded-premium" aria-hidden="true"><span>Premium: higher</span><span class="ded-track"><span class="ded-dot" style="left:43%"></span></span><span>lower</span></div>
+        <p class="ded-note">Illustrative example. A higher deductible usually lowers your premium, but you pay more when you claim.</p>
       </div>
 
       <h2>The basic idea</h2>
@@ -77,6 +91,8 @@ updated: 2026-12-02
       <p>Usually yes. The deductible is subtracted from the car's actual cash value. See <a href="what-happens-when-your-car-is-totaled.html">what happens when your car is totaled</a>. If you have a loan, the remaining payment typically goes to the lender first.</p>
       <h3>Is a zero deductible a good idea?</h3>
       <p>A very low or zero deductible means a noticeably higher premium. It can make sense for specific coverages, such as glass, but for collision it often costs more over time than it saves.</p>
+
+      <p>Your deductible is often the deciding factor in <a href="should-you-file-a-claim-for-a-minor-accident.html">whether a small claim is worth filing</a>. For glass, see <a href="does-car-insurance-cover-windshield-damage.html">does car insurance cover a cracked windshield</a>, where some states waive the deductible.</p>
 
       <h2>The bottom line</h2>
       <p>Your deductible is a trade-off between what you pay every year and what you pay after a claim. Choose an amount you could genuinely afford, compare the real premium difference, and review it when your situation changes. For more ways to save, read <a href="how-to-lower-car-insurance.html">How to Lower Your Car Insurance Premium</a>. Prices and options vary by state and provider.</p>

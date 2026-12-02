@@ -303,11 +303,11 @@ def nice_date(d):
     return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
 
 
-def guide_cards(prefix, items, heading_level=3, show_meta=True):
+def guide_cards(prefix, items, heading_level=3, show_meta=True, show_cat=True):
     out = ['        <div class="card-grid">']
     for a in items:
         out.append(f'''          <article class="card card-link">
-            <p class="card-eyebrow {CAT_CLASS.get(a["category"], "")}">{a["category"]}</p>
+            {f'<p class="card-eyebrow {CAT_CLASS.get(a["category"], "")}">{a["category"]}</p>' if show_cat else ''}
             <h{heading_level}><a href="{rel(prefix, a["path"])}">{a["h1"]}</a></h{heading_level}>
             <p>{html.escape(a["description"], quote=False)}</p>
             {f'<p class="card-meta"><time datetime="{a["date"]}">{nice_date(a["date"])}</time> · {read_time(a)} min read</p>' if show_meta else ''}
@@ -337,7 +337,7 @@ def expand_guides(body, prefix, current=None):
             if items:
                 slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
                 out.append(f'        <h{level} class="topic-title" id="topic-{slug}">{topic}</h{level}>\n'
-                           + guide_cards(prefix, items, heading_level=level + 1))
+                           + guide_cards(prefix, items, heading_level=level + 1, show_meta=False, show_cat=False))
         missing = [a["path"] for a in articles if a["category"] == cat and a.get("topic") not in TOPICS[cat]]
         if missing:
             sys.exit(f"ERROR: missing or unknown 'topic:' in {missing}. Use one of {TOPICS[cat]}")
@@ -737,6 +737,22 @@ def render(meta):
                             '<script type="application/json" id="glossary-data">'
                             + json.dumps(terms, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     body = body.replace("<!--COUNT:guides-->", str(len(articles)))
+    # Compact topic lists for hub pages (titles only, grouped by topic).
+    def topiclist(m):
+        cat = m.group(1)
+        out = []
+        for topic in TOPICS[cat]:
+            items = [x for x in articles if x["category"] == cat and x.get("topic") == topic]
+            if not items:
+                continue
+            lis = "\n".join(f'          <li><a href="{rel(prefix, x["path"])}">{x["h1"]}</a></li>' for x in items)
+            out.append(f'        <h3 class="topic-title">{topic}</h3>\n        <ul class="topic-list">\n{lis}\n        </ul>')
+        return "\n".join(out)
+    body = re.sub(r"<!--TOPICLIST:([^>]+)-->", topiclist, body)
+    if "<!--STATES-->" in body:
+        states = sorted((p for p in pages if p["path"].endswith("-car-insurance-requirements.html")), key=lambda p: p["h1"])
+        items = "\n".join(f'          <li><a href="{rel(prefix, p["path"])}">{p["h1"].replace(" Car Insurance Requirements", "")}</a></li>' for p in states)
+        body = body.replace("<!--STATES-->", '        <ul class="state-links">\n' + items + "\n        </ul>")
     if "<!--COUNT:terms-->" in body:
         gl = by_path.get("glossary.html")
         body = body.replace("<!--COUNT:terms-->", str(len(re.findall(r"<dt id=", gl["body"])) if gl else 0))
@@ -752,6 +768,9 @@ def render(meta):
     scripts += f'  <script src="{prefix}js/integrations.js" defer></script>\n'
 
     title = meta["title"]
+    # Long titles lose the brand suffix so search results show the full topic.
+    if len(title) > 60 and title.endswith(" | " + BRAND):
+        title = title[: -len(" | " + BRAND)]
     desc = meta["description"]
     url = canonical(path)
     robots = "noindex, follow" if t == "error" else "index, follow, max-image-preview:large"

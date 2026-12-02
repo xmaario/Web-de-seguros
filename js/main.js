@@ -418,3 +418,29 @@
   var footer = document.querySelector(".site-footer");
   if (footer) new IntersectionObserver(function (e) { atFooter = e[0].isIntersecting; update(); }).observe(footer);
 })();
+
+/* State picker on the minimums table: open the state's page, or jump to its row. */
+(function () {
+  var form = document.querySelector("[data-state-picker]");
+  if (!form) return;
+  var select = form.querySelector("select");
+  form.hidden = false;
+  Array.prototype.forEach.call(document.querySelectorAll(".table-wrap tbody th[scope='row']"), function (th) {
+    th.id = "state-" + th.textContent.trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  });
+  select.addEventListener("change", function () {
+    var v = select.value;
+    if (!v) return;
+    if (v.charAt(0) === "#") {
+      var row = document.getElementById(v.slice(1));
+      if (row) {
+        row.scrollIntoView({ behavior: "smooth", block: "center" });
+        var tr = row.parentNode;
+        tr.classList.add("is-picked");
+        setTimeout(function () { tr.classList.remove("is-picked"); }, 2500);
+      }
+    } else {
+      window.location.href = v;
+    }
+  });
+})();
