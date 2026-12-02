@@ -6,7 +6,15 @@
     <atom:link href="https://unpackinsurance.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-English guides to US car and home insurance.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Should You File a Claim for a Minor Accident?</title>
+      <link>https://unpackinsurance.com/guides/should-you-file-a-claim-for-a-minor-accident</link>
+      <guid isPermaLink="true">https://unpackinsurance.com/guides/should-you-file-a-claim-for-a-minor-accident</guid>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Car insurance</category>
+      <description>How to decide whether to file a car insurance claim after a minor accident or pay yourself, with a decision table and the exact questions to ask first.</description>
+    </item>
     <item>
       <title>Someone Else Crashed My Car: Whose Insurance Pays?</title>
       <link>https://unpackinsurance.com/guides/someone-else-drives-my-car</link>
@@ -158,14 +166,6 @@
       <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
       <category>Car insurance</category>
       <description>Practical ways to lower your car insurance premium without dropping coverage you need: compare quotes, adjust deductibles, and ask for discounts.</description>
-    </item>
-    <item>
-      <title>What Is an SR-22? Who Needs One and How It Works</title>
-      <link>https://unpackinsurance.com/guides/what-is-an-sr-22</link>
-      <guid isPermaLink="true">https://unpackinsurance.com/guides/what-is-an-sr-22</guid>
-      <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
-      <category>Car insurance</category>
-      <description>An SR-22 is a certificate proving you carry required car insurance. Learn who needs one, how long it lasts, and what happens if it lapses.</description>
     </item>
   </channel>
 </rss>
