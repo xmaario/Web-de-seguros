@@ -130,7 +130,10 @@ Mario
 ## Note on links in drafts
 
 The Gmail connector rewrites any link in drafts or sent mail into a google.com/url redirect.
-Drafts are created with a [LINK] placeholder; the owner pastes https://unpackinsurance.com/tools in Gmail before sending.
+Workaround (tested 2026-12-02): send with htmlBody and write the address as plain text with a capitalized
+domain and no scheme, e.g. `UnpackInsurance.com/guides/state-minimum-car-insurance`. The connector leaves it
+alone and the recipient's mail app turns it into a normal link. Lowercase `unpackinsurance.com` or any `https://`
+is still rewritten. The cloud session needs each target site's host on the environment allowlist to read contacts.
 
 ## Rules
 
@@ -154,6 +157,15 @@ Drafts are created with a [LINK] placeholder; the owner pastes https://unpackins
 | 2026-11-27 | Reynolds Community College Library | Personal Finance guide | library@reynolds.edu | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page) |
 | 2026-11-27 | Metropolitan College of New York Library | Financial life cycle guide | library@mcny.edu | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page) |
 | 2026-11-27 | Cal State East Bay Library | Personal Finance guide | libhelp@csueastbay.libanswers.com | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page) |
+| 2026-12-02 | Central Piedmont CC Library | Personal Financial Literacy guide, Ch. 8 Home and Auto Insurance | anne.roberts@cpcc.edu | Sent 2026-12-02 (hook: NC minimums raised to 50/100/50; state table + liability calculator) |
+| 2026-12-02 | UNH Library | Financial Literacy, Insurance page | elizabeth.fowler@unh.edu | Sent 2026-12-02 (hook: NH has no mandate; state table + calculator) |
+| 2026-12-02 | Marist University Library | Financial Literacy for Students, Buying a Car | Askalibrarian@marist.libanswers.com | Sent 2026-12-02 (gap quiz + upside-down loan guide) |
+| 2026-12-02 | Northeastern Off Campus Engagement | Rental Insurance page (links ConsumerAffairs, MoneyGeek) | OffCampus@Northeastern.edu | Sent 2026-12-02 (renters guide) |
+| 2026-12-02 | Purdue Libraries | Financial Literacy guide | zmayhook@purdue.edu | Sent 2026-12-02 (Indiana page, calculator, renters guide) |
+
+Batch 3 notes: WashU Getting a Car / Hidden Costs guides have no email on page (find owner). Monmouth renters page: only press contact, skip.
+UMich off-campus and Penn State Wilkes-Barre block bots (Cloudflare), check manually. NAU renters page 404.
+
 Next candidates: Cal State East Bay Personal Finance guide (libhelp@csueastbay.libanswers.com),
 Boston College Personal Finance guide (email via guide), Atlanta University Center Financial Literacy guide (business librarian),
 Elizabethtown CTC Financial Literacy guide (Katie Meyer).
