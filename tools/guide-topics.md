@@ -17,10 +17,13 @@ Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does
 - [x] Does Car Insurance Cover a Cracked Windshield? | does-car-insurance-cover-windshield-damage | Car insurance
 - [x] Someone Else Crashed My Car: Whose Insurance Pays? | someone-else-drives-my-car | Car insurance
 - [x] Should You File a Claim for a Minor Accident? | should-you-file-a-claim-for-a-minor-accident | Car insurance
+- [ ] Will a Windshield Claim Raise My Car Insurance Rates? | will-a-windshield-claim-raise-my-rates | Car insurance
+- [ ] Is Gap Insurance Required When You Finance a Car? | is-gap-insurance-required | Car insurance
+- [ ] Do You Need Gap Insurance With 20% Down? | gap-insurance-with-20-percent-down | Car insurance
 - [ ] Does Homeowners Insurance Cover a Fallen Tree? | does-homeowners-insurance-cover-fallen-trees | Home insurance
+- [ ] Does Homeowners Insurance Cover a Water Heater? (link to and from the water damage guide) | does-homeowners-insurance-cover-water-heater | Home insurance
 - [ ] Does Car Insurance Cover Pothole Damage? | does-car-insurance-cover-pothole-damage | Car insurance
 - [ ] Are You Underinsured? How to Tell if Your Car or Home Coverage Is Enough | are-you-underinsured | Car insurance
-- [ ] Is Gap Insurance Required? Lender and Lease Rules | is-gap-insurance-required | Car insurance
 - [ ] How to Insure a Car You Just Bought: Title, Timing and Permit Drivers | how-to-insure-a-car-you-just-bought | Car insurance
 - [x] State Minimum Car Insurance: Why It May Not Be Enough | state-minimum-car-insurance | Car insurance
 - [ ] Uninsured Motorist Coverage Explained | uninsured-motorist-coverage-explained | Car insurance
@@ -46,3 +49,4 @@ Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does
 
 ## SEO change log (measure 7 days after)
 - 2026-11-24: deductibles guide new meta description (CTR test: pos 1-3, 0 clicks). Liability calculator title -> "Liability Insurance Calculator: How Much Do I Need?" (was competing with /tools). Rideshare FAQ "Does rideshare insurance cover my passengers?" (query at pos 7). Footer now links liability limits, compare quotes, rideshare, home claim (instead of how-much, full coverage, flood). Check on 2026-12-01.
+- 2026-12-02 (SEO audit with claude-seo): deductibles title/H1 -> "What Is a Car Insurance Deductible?"; gap H1 matches title; visible author byline sitewide; state pages cross-linked; master table fixed for TX/WA/AZ/IN/GA/WI. Check on 2026-12-09.
