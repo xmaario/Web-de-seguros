@@ -43,3 +43,7 @@ This folder is excluded from the live site by `.assetsignore`.
 Google left one guide "crawled, not indexed" because it added nothing new. Every new guide must include at least one thing a generic article lacks:
 concrete situations ("If you..., then..."), a decision table, or a checklist of exact questions to ask the insurer.
 Prefer specific questions people search ("Does car insurance cover X?") over broad topics that big sites dominate.
+
+## Social images
+Each article gets its own share image (images/og/<slug>.jpg). After adding or retitling guides, run `node tools/og_images.js`
+(it only renders new or changed titles), then `python3 tools/build.py`. Pages without an image fall back to images/og-image.png.

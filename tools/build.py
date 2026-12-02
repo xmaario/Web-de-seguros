@@ -18,6 +18,14 @@ AUTHOR_LINKEDIN = "https://www.linkedin.com/in/mario-gonzalez-08722b44b"
 ADSENSE = "ca-pub-1518517555331596"
 OG_IMAGE = SITE + "/images/og-image.png"
 
+
+def og_image(meta):
+    """Per-article social image (images/og/<slug>.jpg, made by tools/og_images.js) or the site default."""
+    slug = os.path.splitext(os.path.basename(meta["path"]))[0]
+    if meta.get("type") == "article" and os.path.exists(os.path.join(os.path.dirname(HERE), "images", "og", slug + ".jpg")):
+        return SITE + "/images/og/" + slug + ".jpg"
+    return OG_IMAGE
+
 NAV = [
     ("car-insurance.html", "Car Insurance"),
     ("home-insurance.html", "Home Insurance"),
@@ -358,7 +366,7 @@ def jsonld(meta):
             "@type": "Article",
             "headline": meta["h1"],
             "description": meta["description"],
-            "image": [OG_IMAGE],
+            "image": [og_image(meta)],
             "datePublished": meta["date"],
             "dateModified": meta.get("updated", meta["date"]),
             "author": {"@type": "Person", "@id": SITE + "/author#person", "name": AUTHOR, "url": canonical("author.html"), "image": SITE + "/images/author-mario.jpg", "sameAs": [AUTHOR_LINKEDIN], "jobTitle": "Founder and editor", "worksFor": {"@id": SITE + "/#organization"}},
@@ -651,15 +659,15 @@ def render(meta):
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{OG_IMAGE}">
+  <meta property="og:image" content="{og_image(meta)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Car and home insurance, explained simply">
+  <meta property="og:image:alt" content="{html.escape(meta.get("h1") or title)}">
   <meta property="og:locale" content="en_US">
 {article_meta}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(title)}">
   <meta name="twitter:description" content="{html.escape(desc)}">
-  <meta name="twitter:image" content="{OG_IMAGE}">
+  <meta name="twitter:image" content="{og_image(meta)}">
   <link rel="icon" href="{prefix}favicon.ico" sizes="32x32">
   <link rel="icon" href="{prefix}images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{prefix}images/apple-touch-icon.png">
