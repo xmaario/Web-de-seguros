@@ -159,7 +159,9 @@
 
   /* Gentle fade-in of sections as they scroll into view */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion && "IntersectionObserver" in window) {
+  /* Disabled after the December 2026 design review: content should be visible
+     immediately for readers, crawlers and screenshots. */
+  if (false && !reduceMotion && "IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
       ".tile, .trust-item, .steps li, .card, .section-title, .section-sub, .takeaways, .toc, .guide-art, .related h2, .glossary dt, .form, .result"
     );

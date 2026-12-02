@@ -476,7 +476,7 @@ def article_body(meta, body, prefix):
     m = re.search(r'<p class="lead">.*?</p>', body, re.S)
     if m:
         figure = ""
-        if art:
+        if art and False:  # generic illustration removed (design review 2026-12): lead text comes first
             figure = f'<img class="guide-art" src="{rel(prefix, art)}" alt="" width="1200" height="360">\n      '
         body = body[:m.start()] + figure + m.group(0) + extras + body[m.end():]
 
