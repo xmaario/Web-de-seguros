@@ -36,9 +36,9 @@ NAV = [
     ("contact.html", "Contact"),
 ]
 
-DISCLOSURE = (f"{BRAND} is not an insurance company or agency. We may receive compensation "
-              "from partner providers, which can affect where and how products appear. "
-              "Estimates are illustrative and not offers of coverage.")
+DISCLOSURE = (f"{BRAND} is not an insurance company or agency. We don't sell insurance, collect leads "
+              "or accept paid placements. The site may show ads, which never affect what we write. "
+              "Calculator estimates are illustrative and not offers of coverage.")
 
 LOGO_SVG = ('<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
             '<rect width="32" height="32" rx="8" fill="currentColor"/>'
@@ -141,6 +141,16 @@ TOPICS = {
 }
 
 # Glossary terms linked to the guide that explains them (only where the definition has no link yet).
+# Terms linked to the glossary from guides (first mention only). Longer phrases first.
+GLOSSARY_TERMS = [
+    ("comprehensive coverage", "comprehensive"), ("comprehensive", "comprehensive"),
+    ("collision coverage", "collision"), ("collision", "collision"),
+    ("liability coverage", "liability-coverage"), ("deductible", "deductible"),
+    ("actual cash value", "actual-cash-value"), ("personal injury protection", "pip"),
+    ("uninsured motorist", "uninsured-motorist"), ("declarations page", "declarations-page"),
+    ("adjuster", "adjuster"), ("subrogation", "subrogation"), ("total loss", "total-loss"),
+    ("endorsement", "endorsement"), ("exclusion", "exclusion"), ("premium", "premium"),
+]
 GLOSSARY_LINKS = {
     "accident-forgiveness": "guides/how-long-does-an-accident-stay-on-your-insurance.html",
     "actual-cash-value": "guides/replacement-cost-vs-actual-cash-value.html",
@@ -465,6 +475,18 @@ def article_body(meta, body, prefix):
               f'<span aria-hidden="true">·</span> {read_time(meta)} min read</p>')
     body = body.replace("</h1>", "</h1>" + byline, 1)
 
+    # Answer first: lift the "The short answer" section (heading, answer, any table) to sit right under the byline.
+    has_answer = False
+    am = re.search(r"\n      <h2>The short answer</h2>.*?(?=\n      <h2>)", body, re.S)
+    if am:
+        has_answer = True
+        section = am.group(0)
+        body = body[:am.start()] + body[am.end():]
+        section = section.replace("<h2>The short answer</h2>", '<h2 class="answer-title">The short answer</h2>', 1)
+        answer_cls = "answer answer-home" if meta.get("category") == "Home insurance" else "answer"
+        body = body.replace(byline, byline + f'\n      <section class="{answer_cls}" aria-labelledby="the-short-answer">'
+                            + section + "\n      </section>", 1)
+
     # Section ids for the table of contents
     toc, used = [], set()
 
@@ -480,12 +502,52 @@ def article_body(meta, body, prefix):
         return f'<h2 id="{slug}">{text}</h2>'
 
     body = re.sub(r"<h2>(.*?)</h2>", add_id, body)
+    body = body.replace('<h2 class="answer-title">The short answer</h2>',
+                        '<h2 class="answer-title" id="the-short-answer">The short answer</h2>', 1)
+
+    # The questions checklist is each guide's signature block: numbered, copyable.
+    def checklist(m):
+        items = m.group(4)
+        label = "Copy these questions" if m.group(2).startswith("questions") else "Copy this checklist"
+        return (m.group(1) + '\n      <div class="checklist">\n        <ol>' + items + '</ol>\n'
+                f'        <button type="button" class="copy-list" data-copy-list hidden>{label}</button>\n      </div>')
+    body = re.sub(r'(<h2 id="((?:questions-to-ask|[a-z0-9-]*checklist)[^"]*)">.*?</h2>)\s*<(ul|ol)>(.*?)</\3>',
+                  checklist, body, count=1, flags=re.S)
+
+    # Glossary: link the first mention of key terms in body paragraphs and list items (at most 6 per page).
+    if GLOSSARY_TERMS:
+        linked = 0
+        done = set()
+        def link_terms(block):
+            nonlocal linked
+            open_tag, inner, close = block.group(1), block.group(2), block.group(3)
+            if "class=\"note\"" in open_tag:
+                return block.group(0)
+            for term, gid in GLOSSARY_TERMS:
+                if linked >= 6 or gid in done:
+                    continue
+                parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", inner, flags=re.S)
+                for i, part in enumerate(parts):
+                    if part.startswith("<"):
+                        continue
+                    mm = re.search(r"\b(" + re.escape(term) + r")\b", part, re.I)
+                    if mm:
+                        href = rel(prefix, "glossary.html") + "#" + gid
+                        parts[i] = (part[:mm.start()] + f'<a class="term" href="{href}">{mm.group(1)}</a>' + part[mm.end():])
+                        done.add(gid); linked += 1
+                        break
+                inner = "".join(parts)
+            return open_tag + inner + close
+        body = re.sub(r"(<(?:p|li)(?: [^>]*)?>)(.*?)(</(?:p|li)>)", link_terms, body, flags=re.S)
+
+    # A way back up on long pages.
+    body = body.replace('\n      <p class="note">', '\n      <p class="back-to-top"><a href="#main">Back to top</a></p>\n      <p class="note">', 1)
 
     # Illustration, key takeaways and table of contents after the lead paragraph
     art = ART.get(meta.get("category"))
     extras = ""
     takeaways = [x.strip() for x in meta.get("takeaways", "").split("|") if x.strip()]
-    if takeaways:
+    if takeaways and not has_answer:
         items = "\n".join(f"          <li>{x}</li>" for x in takeaways)
         extras += ('\n      <aside class="takeaways" aria-labelledby="takeaways-h">\n'
                    '        <h2 class="takeaways-title" id="takeaways-h">Key takeaways</h2>\n'
@@ -493,8 +555,8 @@ def article_body(meta, body, prefix):
     if len(toc) >= 4:
         items = "\n".join(f'          <li><a href="#{i}">{txt}</a></li>' for i, txt in toc)
         extras += ('\n      <nav class="toc" aria-labelledby="toc-h">\n'
-                   '        <h2 class="toc-title" id="toc-h">On this page</h2>\n'
-                   f'        <ol>\n{items}\n        </ol>\n      </nav>')
+                   f'        <details>\n          <summary><h2 class="toc-title" id="toc-h">On this page</h2> <span class="toc-count">{len(toc)} sections</span></summary>\n'
+                   f'        <ol>\n{items}\n        </ol>\n        </details>\n      </nav>')
     m = re.search(r'<p class="lead">.*?</p>', body, re.S)
     if m:
         figure = ""
@@ -518,8 +580,12 @@ def article_body(meta, body, prefix):
             cells = re.findall(r"<(t[hd])([^>]*)>(.*?)</t[hd]>", rm.group(0))
             out, col = [], 0
             for tag, attrs, inner in cells:
+                if tag == "td" and col == 0 and "colspan" not in attrs:
+                    # The first cell names the row: make it the row header (the card title on phones).
+                    tag, attrs = "th", attrs + ' scope="row"'
                 if tag == "td" and col < len(heads) and heads[col] and "data-label" not in attrs:
-                    attrs += f' data-label="{html.escape(heads[col])}"'
+                    label = re.sub(r"[\s.…:]+$", "", heads[col])
+                    attrs += f' data-label="{html.escape(label)}"'
                 out.append(f"<{tag}{attrs}>{inner}</{tag}>")
                 span = re.search(r'colspan="(\d+)"', attrs)
                 col += int(span.group(1)) if span else 1

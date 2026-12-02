@@ -127,7 +127,16 @@
       rail.className = "toc-rail";
       rail.setAttribute("aria-label", "On this page (sidebar)");
       rail.innerHTML = "<p>On this page</p>" + toc.outerHTML;
-      document.body.appendChild(rail);
+      /* Keep the sidebar in reading order (right after the in-page contents) and out of the footer. */
+      var inlineToc = article.querySelector(".toc");
+      inlineToc.parentNode.insertBefore(rail, inlineToc.nextSibling);
+      document.documentElement.classList.add("has-toc-rail");
+      var footer = document.querySelector(".site-footer");
+      if (footer && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          rail.classList.toggle("is-hidden", entries[0].isIntersecting);
+        }).observe(footer);
+      }
       var links = rail.querySelectorAll("a");
       var sections = Array.prototype.map.call(links, function (a) {
         return document.getElementById(a.getAttribute("href").slice(1));
@@ -339,4 +348,27 @@
         });
     });
   }
+})();
+
+/* Copy a guide's questions checklist (progressive enhancement: the button stays hidden without JS). */
+(function () {
+  var buttons = document.querySelectorAll("[data-copy-list]");
+  if (!buttons.length || !navigator.clipboard) return;
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var list = btn.parentNode.querySelector("ol");
+    if (!list) return;
+    var label = btn.textContent;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var text = Array.prototype.map.call(list.querySelectorAll("li"), function (li, i) {
+        return (i + 1) + ". " + li.textContent.replace(/\s+/g, " ").trim();
+      }).join("\n");
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = label; }, 2000);
+      }, function () {
+        btn.textContent = "Couldn't copy. Select the list instead.";
+      });
+    });
+  });
 })();

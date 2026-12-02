@@ -2425,3 +2425,38 @@ input[type="text"][inputmode="numeric"] {
 .decoder-parts dd { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
 .decoder-more { margin: 1.25rem 0 0; font-size: .95rem; }
 @media (max-width: 640px) { .decoder-parts { grid-template-columns: 1fr; gap: .75rem; } }
+
+/* ---- Guide template, design review 2026-12 (Impeccable critique) ---- */
+.prose p, .prose li { text-wrap: pretty; }
+.prose h1, .prose h2, .prose h3 { text-wrap: balance; }
+/* Answer first: the short answer sits under the byline, framed like the home-page decoder */
+.answer { margin: 1.5rem 0 2rem; padding: clamp(1.1rem, 3vw, 1.6rem); border: 2px solid var(--car); border-radius: var(--radius); background: var(--bg-elevated); }
+.prose .answer .answer-title { margin-top: 0; font-size: 1rem; font-weight: 700; color: var(--car); letter-spacing: 0; }
+.answer > p:first-of-type { font-size: 1.125rem; line-height: 1.55; color: var(--text); }
+.answer .table-wrap { margin-bottom: 0; }
+.prose .lead { font-size: 1.0625rem; color: var(--muted); }
+/* Contents: one collapsible list in the text; the sidebar replaces it on wide screens */
+.toc details > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .6rem; }
+.toc details > summary::-webkit-details-marker { display: none; }
+.toc details > summary .toc-title { margin: 0; }
+.toc details > summary::after { content: "Show"; margin-left: auto; color: var(--link); font-size: .9rem; }
+.toc details[open] > summary::after { content: "Hide"; }
+.toc-count { color: var(--muted); font-size: .9rem; }
+.toc details > ol { margin-top: .75rem; }
+@media (min-width: 80em) { .has-toc-rail .prose .toc { display: none; } }
+.toc-rail { transition: opacity .2s ease-out; }
+.toc-rail.is-hidden { opacity: 0; pointer-events: none; }
+/* The questions checklist: each guide's signature block */
+.checklist { margin: 1rem 0 2rem; padding: clamp(1.1rem, 3vw, 1.6rem); border: 2px solid #7a3ff0; border-radius: var(--radius); background: var(--bg-elevated); }
+.checklist ol { margin: 0; padding-left: 1.6rem; }
+.checklist li { margin: .5rem 0; padding-left: .2rem; }
+.checklist li::marker { color: #7a3ff0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.copy-list { margin-top: 1rem; font: inherit; font-weight: 600; font-size: .95rem; color: #5b2bc4; background: transparent; border: 1.5px solid #7a3ff0; border-radius: 999px; padding: .5rem 1rem; cursor: pointer; }
+.copy-list:hover { background: rgba(122, 63, 240, .08); }
+.copy-list:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Glossary terms: quiet, dotted, still clearly links */
+.prose a.term { text-decoration-style: dotted; text-underline-offset: .2em; }
+.back-to-top { margin: 2rem 0 0; font-size: .95rem; }
+.answer > :last-child { margin-bottom: 0; }
+.answer-home { border-color: var(--home); }
+.prose .answer-home .answer-title { color: var(--home); }
