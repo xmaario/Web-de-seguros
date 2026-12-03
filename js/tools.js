@@ -1,4 +1,4 @@
-/* UnpackInsurance free tools: gap insurance quiz and liability limits calculator.
+/* UnpackInsurance free tools: gap insurance quiz, liability limits calculator and insurance basics quiz.
  * Everything runs in the browser. Nothing is sent or stored. Results are general information. */
 (function () {
   "use strict";
@@ -112,6 +112,54 @@
         ? "Consider an umbrella policy of about $" + umbrella + " million. Umbrella insurers usually require underlying limits such as 250/500/100 on your car policy and similar liability on your home policy."
         : "";
       show(document.getElementById("liability-result"));
+    });
+  }
+  /* ---------- Insurance basics quiz ---------- */
+  var basics = document.getElementById("basics-quiz");
+  if (basics) {
+    var questions = basics.querySelectorAll(".quiz-q");
+    var reset = document.getElementById("basics-reset");
+    var result = document.getElementById("basics-result");
+    basics.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var right = 0, skipped = 0;
+      Array.prototype.forEach.call(questions, function (q) {
+        var answer = q.getAttribute("data-answer");
+        var picked = q.querySelector("input:checked");
+        q.classList.remove("is-right", "is-wrong");
+        Array.prototype.forEach.call(q.querySelectorAll("label"), function (label) {
+          var input = label.querySelector("input");
+          label.classList.toggle("is-answer", input.value === answer);
+          label.classList.toggle("is-picked", !!picked && input === picked);
+        });
+        if (!picked) skipped++;
+        else if (picked.value === answer) { right++; q.classList.add("is-right"); }
+        else q.classList.add("is-wrong");
+        if (!picked) q.classList.add("is-wrong");
+        q.querySelector(".quiz-explain").hidden = false;
+      });
+      var total = questions.length;
+      document.getElementById("basics-score").textContent = right + " out of " + total;
+      var msg = right === total ? "Perfect score. You know the basics well."
+        : right >= total * 0.75 ? "Great job. Review the explanations for the ones you missed."
+        : right >= total * 0.5 ? "Good start. The explanations below cover what you missed."
+        : "These ideas take practice. Read the explanations, then try again.";
+      if (skipped) msg += " You skipped " + skipped + (skipped === 1 ? " question." : " questions.");
+      document.getElementById("basics-message").textContent = msg;
+      reset.hidden = false;
+      show(result);
+    });
+    basics.addEventListener("reset", function () {
+      Array.prototype.forEach.call(questions, function (q) {
+        q.classList.remove("is-right", "is-wrong");
+        q.querySelector(".quiz-explain").hidden = true;
+        Array.prototype.forEach.call(q.querySelectorAll("label"), function (label) {
+          label.classList.remove("is-answer", "is-picked");
+        });
+      });
+      result.hidden = true;
+      reset.hidden = true;
+      window.scrollTo({ top: basics.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "smooth" });
     });
   }
 })();

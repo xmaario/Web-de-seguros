@@ -2504,3 +2504,38 @@ input[type="text"][inputmode="numeric"] {
 .card h4 a:hover { text-decoration: none; }
 .card-link h4 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card-link h4 a:focus-visible { outline: none; }
+
+/* ---------- Phones: shorter hero and a compact consent banner (audit 2026-12-03) ---------- */
+@media (max-width: 600px) {
+  .hero { padding: 2.25rem 0 2.5rem; }
+  .hero h1 { font-size: clamp(2.1rem, 9.5vw, 2.6rem); line-height: 1.08; }
+  .hero-sub { font-size: 1.125rem; }
+  .consent-banner { left: .5rem; right: .5rem; bottom: .5rem; padding: .75rem .9rem; gap: .5rem; }
+  .consent-banner p { flex-basis: 100%; font-size: .9rem; line-height: 1.4; }
+  .consent-actions { width: 100%; }
+  .consent-actions > * { flex: 1; min-height: 44px; padding-top: .5rem; padding-bottom: .5rem; }
+}
+
+/* ---------- Insurance basics quiz ---------- */
+.quiz .quiz-q { margin: 0 0 1.75rem; padding: 0; border: 0; }
+.quiz .quiz-q legend { font-weight: 600; font-size: 1.0625rem; line-height: 1.45; margin-bottom: .75rem; }
+.quiz-options { display: grid; gap: .5rem; }
+.quiz-options label {
+  display: flex; align-items: flex-start; gap: .65rem;
+  padding: .7rem .9rem; min-height: 44px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg-elevated); cursor: pointer; line-height: 1.4;
+}
+.quiz-options input[type="radio"] { flex: none; width: 1.15rem; height: 1.15rem; margin: .12rem 0 0; accent-color: var(--accent); }
+.quiz-options label:hover { border-color: var(--accent); }
+.quiz-options label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.quiz-options label.is-answer { border: 2px solid var(--success-border); background: var(--success-bg); }
+.quiz-options label.is-answer::after { content: "Correct answer"; margin-left: auto; padding-left: .5rem; font-size: .85rem; font-weight: 600; color: var(--success-border); white-space: nowrap; }
+.quiz-options label.is-picked:not(.is-answer) { border: 2px solid var(--error); }
+.quiz-options label.is-picked:not(.is-answer)::after { content: "Your answer"; margin-left: auto; padding-left: .5rem; font-size: .85rem; font-weight: 600; color: var(--error); white-space: nowrap; }
+.quiz-explain { margin: .75rem 0 0; padding: .75rem .9rem; border-left: 4px solid var(--accent); background: var(--bg-alt); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.quiz-key { margin: 0 0 1.5rem; }
+.quiz-key summary { cursor: pointer; font-weight: 600; }
+@media print {
+  .quiz-explain[hidden] { display: none; }
+}

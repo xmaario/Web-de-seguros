@@ -729,6 +729,7 @@ def footer(prefix):
         col("Tools", [("calculator.html", "Car insurance calculator"),
                       ("gap-insurance-quiz.html", "Gap insurance quiz"),
                       ("liability-coverage-calculator.html", "Liability insurance calculator"),
+                      ("insurance-basics-quiz.html", "Insurance basics quiz"),
                       ("guides/index.html", "All guides"),
                       ("glossary.html", "Glossary")]),
         col("Company", [("about.html", "About us"),
