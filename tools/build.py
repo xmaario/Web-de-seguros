@@ -659,6 +659,9 @@ def article_body(meta, body, prefix):
         t = t.replace("<table>", '<table role="table">').replace("<tr>", '<tr role="row">')
         t = t.replace('<th scope="col"', '<th role="columnheader" scope="col"').replace('<th scope="row"', '<th role="rowheader" scope="row"')
         t = re.sub(r"<td(?=[ >])", '<td role="cell"', t)
+        # Wide tables scroll sideways: make the scroll area reachable and named for keyboard users.
+        label = html.escape("Table: " + ", ".join(h for h in heads if h)) if heads else "Table"
+        t = re.sub(r'<div class="(table-wrap[^"]*)">', rf'<div class="\1" tabindex="0" role="region" aria-label="{label}">', t, count=1)
         return t
     body = re.sub(r'<div class="table-wrap">.*?</div>', label_table, body, flags=re.S)
 

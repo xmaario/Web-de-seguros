@@ -15,6 +15,7 @@ Rules: verify every fact (minimums, required coverages, penalties) against the s
 keep penalties general where sources disagree, add the official page to SOURCES in tools/build.py, and link the state name
 in the table in tools/content/guide-29.html.
 Keep manual edits in the batch files, or regenerating will overwrite them.
+Each new batch sets `gen_lib.TODAY` to its publication date (the day it is published), as batch4.py onward do.
 
 ## Queue (next batches of 5, in this order)
 - [x] batch4: Tennessee, Indiana, Missouri, Maryland, Wisconsin

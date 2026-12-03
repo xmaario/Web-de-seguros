@@ -1,5 +1,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_lib
+gen_lib.TODAY = "2026-12-02"  # publication date of this batch
 from gen_lib import page, OUT
 STATES = [
 dict(name="Tennessee", slug="tennessee-car-insurance-requirements", file="state-tennessee.html",

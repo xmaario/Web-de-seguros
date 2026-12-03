@@ -1,5 +1,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_lib
+gen_lib.TODAY = "2026-12-03"  # publication date of this batch
 from gen_lib import page, OUT
 NOT_OWN = "Repairs to your own car. That needs collision and comprehensive coverage."
 STATES = [
