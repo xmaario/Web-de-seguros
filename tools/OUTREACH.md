@@ -6,6 +6,7 @@ offer link swaps, and never send the same email to everyone.
 
 ## Best pages to link to (what we offer)
 
+- Insurance basics quiz (students, 12 questions, teacher answer key): https://unpackinsurance.com/insurance-basics-quiz
 - Gap insurance quiz: https://unpackinsurance.com/gap-insurance-quiz
 - Liability limits calculator: https://unpackinsurance.com/liability-coverage-calculator
 - Car insurance cost calculator: https://unpackinsurance.com/calculator
@@ -163,6 +164,9 @@ is still rewritten. The cloud session needs each target site's host on the envir
 | 2026-12-02 | Northeastern Off Campus Engagement | Rental Insurance page (links ConsumerAffairs, MoneyGeek) | OffCampus@Northeastern.edu | Sent 2026-12-02 (renters guide) |
 | 2026-12-02 | Purdue Libraries | Financial Literacy guide | zmayhook@purdue.edu | Sent 2026-12-02 (Indiana page, calculator, renters guide) |
 
+| 2026-12-03 | Washtenaw CC Bailey Library | Financial Literacy guide (libguides.wccnet.edu/financial-literacy) | mledermann@wccnet.edu | Draft in Gmail 2026-12-03, send week of Dec 7 (hook: insurance basics quiz) |
+| 2026-12-03 | Skidmore Scribner Library | Adulting guide, Apartments & Living Spaces | helpdesk@skidmore.edu (general, asked to forward) | Draft in Gmail 2026-12-03, send week of Dec 7 (renters guide + quiz) |
+
 Batch 3 notes: WashU Getting a Car / Hidden Costs guides have no email on page (find owner). Monmouth renters page: only press contact, skip.
 UMich off-campus and Penn State Wilkes-Barre block bots (Cloudflare), check manually. NAU renters page 404.
 
@@ -176,3 +180,11 @@ Skipped: Middletown Thrall Library (no public email, only a form).
 - UNH Financial Literacy, Insurance: https://libraryguides.unh.edu/finlit/insurance
 - Skidmore "Adulting" guide, Cars: https://libguides.skidmore.edu/adulting/cars
 - Skip credit unions: most sell their own GAP products, low fit for linking to our quiz.
+
+## Batch 4 candidates (2026-12-03), hook: insurance basics quiz
+Contacts not confirmed yet (pages could not be opened from the cloud session; check the guide's owner box):
+- NYPL Personal Finance guide, Insurance page: https://libguides.nypl.org/personalfinance/insurance
+- Missouri S&T Financial Literacy guide: https://libguides.mst.edu/financialliteracy (possible: Business & Engineering liaison librarian)
+- University of South Alabama Financial Literacy guide: https://libguides.southalabama.edu/finlit (MCOB Library)
+- University of Maryland Financial Literacy guide: https://lib.guides.umd.edu/financialliteracy (Business & Economics librarian)
+- Olympic College Financial Literacy guide: https://libguides.olympic.edu/FinancialLiteracy (Ask a Librarian email)
