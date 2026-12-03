@@ -43,6 +43,7 @@ Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does
 - [ ] Why Was My Homeowners Insurance Nonrenewed? | homeowners-insurance-nonrenewal | Home insurance
 - [ ] Moving to Another State: What Happens to Your Car Insurance? | car-insurance-when-moving-states | Car insurance
 - [ ] Does Homeowners Insurance Cover Theft Away From Home? | homeowners-insurance-theft-away-from-home | Home insurance
+- [ ] Do You Need Flood Insurance in California? (winter storms, burn scars and mudflow; link to and from the flood guide) | flood-insurance-california | Home insurance
 
 ## Ideas (not guides yet)
 - Insurance basics quiz for students (GSC 2026-11-23: students paste financial-literacy quiz questions, e.g. renters vs landlord insurance). Could be a tool page like the gap quiz; good fit for library outreach.
