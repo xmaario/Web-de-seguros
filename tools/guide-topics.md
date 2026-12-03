@@ -3,7 +3,7 @@
 The scheduled writer takes the first unchecked topic, writes the guide, and checks it off.
 Format: `- [ ] Title | slug | category`. Category must be `Car insurance` or `Home insurance`.
 Add new ideas at the end. Never reuse a slug that already exists in `tools/content/`.
-Order reviewed weekly against Search Console: topics next to clusters that already get impressions (claims, liability limits, gap, homeowners coverage) go first.
+Priority 2026-12-03 (audit): claims questions first (GSC: water heater 85 impressions/28 days with no page; car theft claim process). Order reviewed weekly against Search Console: topics next to clusters that already get impressions (claims, liability limits, gap, homeowners coverage) go first.
 Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does X cover Y?", "What happens if...") over broad head terms that big sites dominate. Each guide should add something other sites lack: concrete situations, a decision table, or a checklist of questions to ask.
 
 - [x] Comprehensive vs. Collision Coverage: What's the Difference? | comprehensive-vs-collision-coverage | Car insurance
@@ -17,11 +17,14 @@ Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does
 - [x] Does Car Insurance Cover a Cracked Windshield? | does-car-insurance-cover-windshield-damage | Car insurance
 - [x] Someone Else Crashed My Car: Whose Insurance Pays? | someone-else-drives-my-car | Car insurance
 - [x] Should You File a Claim for a Minor Accident? | should-you-file-a-claim-for-a-minor-accident | Car insurance
+- [ ] Does Homeowners Insurance Cover a Water Heater? (link to and from the water damage guide) | does-homeowners-insurance-cover-water-heater | Home insurance
+- [ ] Car Stolen? How a Theft Claim Works and What Insurance Pays | does-car-insurance-cover-theft | Car insurance
+- [ ] Insurance Claim Denied? What to Do Next | insurance-claim-denied | Car insurance
+- [ ] Does Filing a Home Insurance Claim Raise Your Rates? | does-a-home-insurance-claim-raise-rates | Home insurance
 - [ ] Will a Windshield Claim Raise My Car Insurance Rates? | will-a-windshield-claim-raise-my-rates | Car insurance
 - [ ] Is Gap Insurance Required When You Finance a Car? | is-gap-insurance-required | Car insurance
 - [ ] Do You Need Gap Insurance With 20% Down? | gap-insurance-with-20-percent-down | Car insurance
 - [ ] Does Homeowners Insurance Cover a Fallen Tree? | does-homeowners-insurance-cover-fallen-trees | Home insurance
-- [ ] Does Homeowners Insurance Cover a Water Heater? (link to and from the water damage guide) | does-homeowners-insurance-cover-water-heater | Home insurance
 - [ ] Does Car Insurance Cover Pothole Damage? | does-car-insurance-cover-pothole-damage | Car insurance
 - [ ] Are You Underinsured? How to Tell if Your Car or Home Coverage Is Enough | are-you-underinsured | Car insurance
 - [ ] How to Insure a Car You Just Bought: Title, Timing and Permit Drivers | how-to-insure-a-car-you-just-bought | Car insurance
@@ -30,7 +33,6 @@ Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does
 - [ ] What Is Personal Injury Protection (PIP)? | what-is-personal-injury-protection | Car insurance
 - [ ] Does Homeowners Insurance Cover Mold? | does-homeowners-insurance-cover-mold | Home insurance
 - [ ] How to Make a Home Inventory for Insurance | how-to-make-a-home-inventory | Home insurance
-- [ ] Does Car Insurance Cover Theft? | does-car-insurance-cover-theft | Car insurance
 - [ ] How Much Homeowners Insurance Do You Need? | how-much-homeowners-insurance-do-you-need | Home insurance
 - [ ] Earthquake Insurance Explained | earthquake-insurance-explained | Home insurance
 - [ ] Do You Need Rental Car Insurance? | do-you-need-rental-car-insurance | Car insurance
