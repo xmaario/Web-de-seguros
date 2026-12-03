@@ -7,6 +7,7 @@ Run a batch to regenerate its content files, then `node tools/og_images.js && py
     python3 tools/state_pages/batch2.py   # IL, OH, GA, NC, MI
     python3 tools/state_pages/batch3.py   # NJ, VA, WA, AZ, MA
     python3 tools/state_pages/batch4.py   # TN, IN, MO, MD, WI
+    python3 tools/state_pages/batch5.py   # CO, MN, SC, AL, LA
 
 Rules: verify every fact (minimums, required coverages, penalties) against the state DMV/DOI or statute before adding a state,
 keep penalties general where sources disagree, add the official page to SOURCES in tools/build.py, and link the state name
@@ -15,7 +16,7 @@ Keep manual edits in the batch files, or regenerating will overwrite them.
 
 ## Queue (next batches of 5, in this order)
 - [x] batch4: Tennessee, Indiana, Missouri, Maryland, Wisconsin
-- [ ] batch5: Colorado, Minnesota, South Carolina, Alabama, Louisiana
+- [x] batch5: Colorado, Minnesota, South Carolina, Alabama, Louisiana
 - [ ] batch6: Kentucky, Oregon, Oklahoma, Connecticut, Utah
 - [ ] batch7: Iowa, Nevada, Arkansas, Mississippi, Kansas
 - [ ] batch8: New Mexico, Nebraska, Idaho, West Virginia, Hawaii
