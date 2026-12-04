@@ -130,6 +130,12 @@ Mario
 
 ## How to send (links that work)
 
+**Update 2026-12-04: Brevo permanently disabled sending on this account** (cold outreach is not opt-in, so it breaks
+Brevo's anti-spam policy; the same applies to other bulk/transactional ESPs). Do not use tools/send_email.py or
+look for another ESP. Outreach must go from a normal mailbox, one email at a time (for example Google Workspace for
+mario@). Gmail "Send as" mario@ through Brevo SMTP no longer works. The 4 texts in tools/outreach_pending/ are
+on hold. The notes below are kept as history.
+
 Do not send outreach through the Gmail connector: it rewrites every link (HTML or plain text) into a google.com/url redirect.
 Send through Brevo instead (set up 2026-12-04): `python3 tools/send_email.py TO "Subject" body.txt`.
 - Plain text only, with full `https://unpackinsurance.com/...` URLs. Brevo leaves plain-text links untouched; in HTML it wraps
