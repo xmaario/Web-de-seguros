@@ -128,13 +128,16 @@ No worries if it's not a fit. Thanks!
 
 Mario
 
-## Note on links in drafts
+## How to send (links that work)
 
-The Gmail connector rewrites any link in drafts or sent mail into a google.com/url redirect.
-Workaround (tested 2026-12-02): send with htmlBody and write the address as plain text with a capitalized
-domain and no scheme, e.g. `UnpackInsurance.com/guides/state-minimum-car-insurance`. The connector leaves it
-alone and the recipient's mail app turns it into a normal link. Lowercase `unpackinsurance.com` or any `https://`
-is still rewritten. The cloud session needs each target site's host on the environment allowlist to read contacts.
+Do not send outreach through the Gmail connector: it rewrites every link (HTML or plain text) into a google.com/url redirect.
+Send through Brevo instead (set up 2026-12-04): `python3 tools/send_email.py TO "Subject" body.txt`.
+- Plain text only, with full `https://unpackinsurance.com/...` URLs. Brevo leaves plain-text links untouched; in HTML it wraps
+  links in its click-tracking redirect (account setting, Transactional > Tracking; not changeable via API or headers).
+- Sent from mario@unpackinsurance.com, DKIM-signed for unpackinsurance.com (DMARC pass, tested 2026-12-04).
+  The copy shows up in Gmail Sent; replies go to mario@ and reach the Gmail inbox.
+- The Brevo API key is a network secret of the cloud environment (host api.brevo.com), never in the repo.
+- Free plan: 300 emails a day.
 
 ## Rules
 
@@ -164,8 +167,8 @@ is still rewritten. The cloud session needs each target site's host on the envir
 | 2026-12-02 | Northeastern Off Campus Engagement | Rental Insurance page (links ConsumerAffairs, MoneyGeek) | OffCampus@Northeastern.edu | Sent 2026-12-02 (renters guide) |
 | 2026-12-02 | Purdue Libraries | Financial Literacy guide | zmayhook@purdue.edu | Sent 2026-12-02 (Indiana page, calculator, renters guide) |
 
-| 2026-12-03 | Washtenaw CC Bailey Library | Financial Literacy guide (libguides.wccnet.edu/financial-literacy) | mledermann@wccnet.edu | Draft in Gmail 2026-12-03, send week of Dec 7 (hook: insurance basics quiz) |
-| 2026-12-03 | Skidmore Scribner Library | Adulting guide, Apartments & Living Spaces | helpdesk@skidmore.edu (general, asked to forward) | Draft in Gmail 2026-12-03, send week of Dec 7 (renters guide + quiz) |
+| 2026-12-03 | Washtenaw CC Bailey Library | Financial Literacy guide (libguides.wccnet.edu/financial-literacy) | mledermann@wccnet.edu | Sent 2026-12-04 via Brevo, plain text, real links (hook: insurance basics quiz) |
+| 2026-12-03 | Skidmore Scribner Library | Adulting guide, Apartments & Living Spaces | helpdesk@skidmore.edu (general, asked to forward) | Sent 2026-12-04 via Brevo, plain text, real links (renters guide + quiz) |
 
 Batch 3 notes: WashU Getting a Car / Hidden Costs guides have no email on page (find owner). Monmouth renters page: only press contact, skip.
 UMich off-campus and Penn State Wilkes-Barre block bots (Cloudflare), check manually. NAU renters page 404.
