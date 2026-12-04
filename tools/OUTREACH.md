@@ -135,7 +135,7 @@ Send through Brevo instead (set up 2026-12-04): `python3 tools/send_email.py TO 
 - Plain text only, with full `https://unpackinsurance.com/...` URLs. Brevo leaves plain-text links untouched; in HTML it wraps
   links in its click-tracking redirect (account setting, Transactional > Tracking; not changeable via API or headers).
 - Sent from mario@unpackinsurance.com, DKIM-signed for unpackinsurance.com (DMARC pass, tested 2026-12-04).
-  A BCC copy goes to unpackinsurance@gmail.com (Gmail Sent stays empty); replies go to mario@ and reach the Gmail inbox.
+  No copy is kept in Gmail (the owner prefers no BCC); replies go to mario@ and reach the Gmail inbox.
   Full send log: Brevo > Transactional > Logs.
 - The Brevo API key is a network secret of the cloud environment (host api.brevo.com), never in the repo.
 - Free plan: 300 emails a day. New accounts are paused after the first sends until Brevo activates SMTP

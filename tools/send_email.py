@@ -14,7 +14,6 @@ payload = {
     "sender": {"name": "Mario González Ordóñez", "email": "mario@unpackinsurance.com"},
     "replyTo": {"email": "mario@unpackinsurance.com"},
     "to": [{"email": to}],
-    "bcc": [{"email": "unpackinsurance@gmail.com"}],  # copy for our records
     "subject": subject,
     "textContent": body,
 }
