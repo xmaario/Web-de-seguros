@@ -10,6 +10,7 @@ Run a batch to regenerate its content files, then `node tools/og_images.js && py
     python3 tools/state_pages/batch5.py   # CO, MN, SC, AL, LA
     python3 tools/state_pages/batch6.py   # KY, OR, OK, CT, UT
     python3 tools/state_pages/batch7.py   # IA, NV, AR, MS, KS
+    python3 tools/state_pages/batch8.py   # NM, NE, ID, WV, HI
 
 Rules: verify every fact (minimums, required coverages, penalties) against the state DMV/DOI or statute before adding a state,
 keep penalties general where sources disagree, add the official page to SOURCES in tools/build.py, and link the state name
@@ -22,6 +23,6 @@ Each new batch sets `gen_lib.TODAY` to its publication date (the day it is publi
 - [x] batch5: Colorado, Minnesota, South Carolina, Alabama, Louisiana
 - [x] batch6: Kentucky, Oregon, Oklahoma, Connecticut, Utah
 - [x] batch7: Iowa, Nevada, Arkansas, Mississippi, Kansas
-- [ ] batch8: New Mexico, Nebraska, Idaho, West Virginia, Hawaii
+- [x] batch8: New Mexico, Nebraska, Idaho, West Virginia, Hawaii
 - [ ] batch9: New Hampshire, Maine, Montana, Rhode Island, Delaware
 - [ ] batch10: South Dakota, North Dakota, Alaska, District of Columbia, Vermont, Wyoming
