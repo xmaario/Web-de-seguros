@@ -138,7 +138,8 @@ Send through Brevo instead (set up 2026-12-04): `python3 tools/send_email.py TO 
   A BCC copy goes to unpackinsurance@gmail.com (Gmail Sent stays empty); replies go to mario@ and reach the Gmail inbox.
   Full send log: Brevo > Transactional > Logs.
 - The Brevo API key is a network secret of the cloud environment (host api.brevo.com), never in the repo.
-- Free plan: 300 emails a day.
+- Free plan: 300 emails a day. New accounts are paused after the first sends until Brevo activates SMTP
+  ("Your SMTP account is not yet activated", HTTP 403); this also blocks Gmail "Send as" through Brevo.
 
 ## Rules
 
@@ -152,16 +153,16 @@ Send through Brevo instead (set up 2026-12-04): `python3 tools/send_email.py TO 
 
 | Date drafted | Site | Page | Contact | Status |
 |---|---|---|---|---|
-| 2026-11-12 | UW-Whitewater Andersen Library | Financial Literacy guide, Understanding Insurance | refdesk@uww.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@) |
-| 2026-11-12 | Green River College Library | Financial Literacy guide | librarian@greenriver.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@) |
-| 2026-11-12 | Mendocino College Library | Financial Literacy guide | librarian@mendocino.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@) |
-| 2026-11-12 | Flint Hills Technical College | Financial Literacy Resources guide | lworthen@fhtc.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@) |
+| 2026-11-12 | UW-Whitewater Andersen Library | Financial Literacy guide, Understanding Insurance | refdesk@uww.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@); resent 2026-12-04 via Brevo with working links + state page (earlier sends failed DMARC/links). Final contact |
+| 2026-11-12 | Green River College Library | Financial Literacy guide | librarian@greenriver.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@); resent 2026-12-04 via Brevo with working links + state page (earlier sends failed DMARC/links). Final contact |
+| 2026-11-12 | Mendocino College Library | Financial Literacy guide | librarian@mendocino.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@); resend 2026-12-04 blocked (Brevo SMTP account pending activation). Text ready, send once activated |
+| 2026-11-12 | Flint Hills Technical College | Financial Literacy Resources guide | lworthen@fhtc.edu | Sent 2026-11-12; no reply, follow-up sent 2026-11-26 (from mario@); resent 2026-12-04 via Brevo with working links + state page (earlier sends failed DMARC/links). Final contact |
 | 2026-11-12 | Clinton Public Library (Iowa) | Financial Resources page | reference@clintonpubliclibrary.us | Bounced (group only accepts internal senders). Try another contact |
-| 2026-11-12 | Miami Public Library (Oklahoma) | Financial Literacy page | librarystaff@miamiokla.net | Sent 2026-11-12 (link sent in a follow-up); no reply, follow-up sent 2026-11-26 (from mario@) |
+| 2026-11-12 | Miami Public Library (Oklahoma) | Financial Literacy page | librarystaff@miamiokla.net | Sent 2026-11-12 (link sent in a follow-up); no reply, follow-up sent 2026-11-26 (from mario@); resend 2026-12-04 blocked (Brevo SMTP account pending activation). Text ready, send once activated |
 
-| 2026-11-27 | Reynolds Community College Library | Personal Finance guide | library@reynolds.edu | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page) |
-| 2026-11-27 | Metropolitan College of New York Library | Financial life cycle guide | library@mcny.edu | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page) |
-| 2026-11-27 | Cal State East Bay Library | Personal Finance guide | libhelp@csueastbay.libanswers.com | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page) |
+| 2026-11-27 | Reynolds Community College Library | Personal Finance guide | library@reynolds.edu | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page); resend 2026-12-04 blocked (Brevo SMTP account pending activation). Text ready, send once activated |
+| 2026-11-27 | Metropolitan College of New York Library | Financial life cycle guide | library@mcny.edu | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page); resent 2026-12-04 via Brevo with working links + state page (earlier sends failed DMARC/links). Final contact |
+| 2026-11-27 | Cal State East Bay Library | Personal Finance guide | libhelp@csueastbay.libanswers.com | Sent 2026-11-30 without link; link follow-up sent 2026-12-02 (state minimums page); resend 2026-12-04 blocked (Brevo SMTP account pending activation). Text ready, send once activated |
 | 2026-12-02 | Central Piedmont CC Library | Personal Financial Literacy guide, Ch. 8 Home and Auto Insurance | anne.roberts@cpcc.edu | Sent 2026-12-02 (hook: NC minimums raised to 50/100/50; state table + liability calculator); resent 2026-12-04 via Brevo with working links (first send failed DMARC, links not clickable). This counts as the one follow-up |
 | 2026-12-02 | UNH Library | Financial Literacy, Insurance page | elizabeth.fowler@unh.edu | Sent 2026-12-02 (hook: NH has no mandate; state table + calculator); resent 2026-12-04 via Brevo with working links (first send failed DMARC, links not clickable). This counts as the one follow-up |
 | 2026-12-02 | Marist University Library | Financial Literacy for Students, Buying a Car | Askalibrarian@marist.libanswers.com | Sent 2026-12-02 (gap quiz + upside-down loan guide); resent 2026-12-04 via Brevo with working links (first send failed DMARC, links not clickable). This counts as the one follow-up |
