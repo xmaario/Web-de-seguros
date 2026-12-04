@@ -6,7 +6,15 @@
     <atom:link href="https://unpackinsurance.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-English guides to US car and home insurance.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Does Homeowners Insurance Cover a Water Heater?</title>
+      <link>https://unpackinsurance.com/guides/does-homeowners-insurance-cover-water-heater</link>
+      <guid isPermaLink="true">https://unpackinsurance.com/guides/does-homeowners-insurance-cover-water-heater</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Home insurance</category>
+      <description>When homeowners insurance pays for a burst water heater, why the tank itself is often not covered, and what equipment breakdown or a warranty may add.</description>
+    </item>
     <item>
       <title>Should You File a Claim for a Minor Accident?</title>
       <link>https://unpackinsurance.com/guides/should-you-file-a-claim-for-a-minor-accident</link>
@@ -158,14 +166,6 @@
       <pubDate>Mon, 09 Nov 2026 09:00:00 +0000</pubDate>
       <category>Car insurance</category>
       <description>What it means to be upside down on a car loan, why it matters if your car is totaled, and the options that may help, from gap coverage to paying down principal.</description>
-    </item>
-    <item>
-      <title>How to Lower Your Car Insurance Premium</title>
-      <link>https://unpackinsurance.com/guides/how-to-lower-car-insurance</link>
-      <guid isPermaLink="true">https://unpackinsurance.com/guides/how-to-lower-car-insurance</guid>
-      <pubDate>Wed, 04 Nov 2026 09:00:00 +0000</pubDate>
-      <category>Car insurance</category>
-      <description>Practical ways to lower your car insurance premium without dropping coverage you need: compare quotes, adjust deductibles, and ask for discounts.</description>
     </item>
   </channel>
 </rss>

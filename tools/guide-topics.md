@@ -17,7 +17,7 @@ Strategy (audit 2026-11-26): prefer specific, lower-competition questions ("Does
 - [x] Does Car Insurance Cover a Cracked Windshield? | does-car-insurance-cover-windshield-damage | Car insurance
 - [x] Someone Else Crashed My Car: Whose Insurance Pays? | someone-else-drives-my-car | Car insurance
 - [x] Should You File a Claim for a Minor Accident? | should-you-file-a-claim-for-a-minor-accident | Car insurance
-- [ ] Does Homeowners Insurance Cover a Water Heater? (link to and from the water damage guide) | does-homeowners-insurance-cover-water-heater | Home insurance
+- [x] Does Homeowners Insurance Cover a Water Heater? (link to and from the water damage guide) | does-homeowners-insurance-cover-water-heater | Home insurance
 - [ ] Car Stolen? How a Theft Claim Works and What Insurance Pays | does-car-insurance-cover-theft | Car insurance
 - [ ] Insurance Claim Denied? What to Do Next | insurance-claim-denied | Car insurance
 - [ ] Does Filing a Home Insurance Claim Raise Your Rates? | does-a-home-insurance-claim-raise-rates | Home insurance
