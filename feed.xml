@@ -6,15 +6,7 @@
     <atom:link href="https://unpackinsurance.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Plain-English guides to US car and home insurance.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0000</lastBuildDate>
-    <item>
-      <title>Does Homeowners Insurance Cover a Water Heater?</title>
-      <link>https://unpackinsurance.com/guides/does-homeowners-insurance-cover-water-heater</link>
-      <guid isPermaLink="true">https://unpackinsurance.com/guides/does-homeowners-insurance-cover-water-heater</guid>
-      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
-      <category>Home insurance</category>
-      <description>When homeowners insurance pays for a burst water heater, why the tank itself is often not covered, and what equipment breakdown or a warranty may add.</description>
-    </item>
+    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0000</lastBuildDate>
     <item>
       <title>Minimum Car Insurance Requirements by State</title>
       <link>https://unpackinsurance.com/guides/state-minimum-car-insurance</link>
@@ -22,6 +14,14 @@
       <pubDate>Thu, 26 Nov 2026 09:00:00 +0000</pubDate>
       <category>Car insurance</category>
       <description>Minimum car insurance limits in all 50 states and DC, updated for recent law changes, and which states also require PIP or uninsured motorist coverage.</description>
+    </item>
+    <item>
+      <title>Does Homeowners Insurance Cover a Water Heater?</title>
+      <link>https://unpackinsurance.com/guides/does-homeowners-insurance-cover-water-heater</link>
+      <guid isPermaLink="true">https://unpackinsurance.com/guides/does-homeowners-insurance-cover-water-heater</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+      <category>Home insurance</category>
+      <description>When homeowners insurance pays for a burst water heater, why the tank itself is often not covered, and what equipment breakdown or a warranty may add.</description>
     </item>
     <item>
       <title>Should You File a Claim for a Minor Accident?</title>
